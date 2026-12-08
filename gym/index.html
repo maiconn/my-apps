@@ -319,31 +319,34 @@
     let SESSION_TICK = null;
 
     // MUSCULAÇÃO
-    const BASE = {
-      A: [
-        { nome: 'Agachamento Livre', series: 4, reps: '8', intervalo: 120 },
-        { nome: 'Barra fixa pronada / Puxada frontal', series: 4, reps: '8', intervalo: 90 },
-        { nome: 'Afundo búlgaro', series: 3, reps: '10 por perna', intervalo: 90 },
-        { nome: 'Remada curvada', series: 4, reps: '8', intervalo: 90 },
-        { nome: 'Pallof Press na polia', series: 3, reps: '12 por lado', intervalo: 60 },
-      ],
-    
-      B: [
-        { nome: 'Leg Press explosivo', series: 4, reps: '8', intervalo: 90 },
-        { nome: 'Supino reto', series: 4, reps: '8', intervalo: 120 },
-        { nome: 'Remada baixa', series: 3, reps: '10', intervalo: 90 },
-        { nome: 'Desenvolvimento máquina / halteres', series: 3, reps: '10', intervalo: 90 },
-        { nome: 'Crunch na polia', series: 3, reps: '12', intervalo: 60 },
-      ],
-    
-      C: [
-        { nome: 'Terra romeno', series: 4, reps: '8', intervalo: 120 },
-        { nome: 'Barra fixa neutra / Puxada frontal', series: 4, reps: '8', intervalo: 90 },
-        { nome: 'Passada caminhando', series: 3, reps: '10 por perna', intervalo: 90 },
-        { nome: 'Paralelas / Supino inclinado', series: 3, reps: '10', intervalo: 90 },
-        { nome: 'Farmer Carry', series: 3, reps: '30–40 m', intervalo: 60 },
-      ],
-    };
+    const BASE = const BASE = {
+    A: [
+      { nome: 'Agachamento Livre com Barra', series: 4, reps: '6–8', intervalo: 105 },
+      { nome: 'Elevação Pélvica Unilateral no Banco', series: 3, reps: '10 por perna', intervalo: 60 },
+      { nome: 'Supino Inclinado com Halteres', series: 3, reps: '8–10', intervalo: 75 },
+      { nome: 'Cadeira Abdutora com Fase Excêntrica', series: 3, reps: '12–15', intervalo: 45 },
+      { nome: 'Elevação de Pernas Suspenso', series: 3, reps: '10–12', intervalo: 60 },
+      { nome: 'Transição 90/90 com Controle de Quadril', series: 2, reps: '8 por lado', intervalo: 45 },
+    ],
+  
+    B: [
+      { nome: 'Agachamento Terra com Barra', series: 4, reps: '5–6', intervalo: 120 },
+      { nome: 'Puxada Alta na Polia', series: 4, reps: '8–12', intervalo: 75 },
+      { nome: 'Agachamento Cossack com Kettlebell', series: 3, reps: '8 por lado', intervalo: 75 },
+      { nome: 'Remada na Polia Baixa com Pausa', series: 3, reps: '10–12', intervalo: 60 },
+      { nome: 'Caminhada do Fazendeiro com Kettlebells', series: 3, reps: '30–40 m', intervalo: 60 },
+      { nome: 'Frog Stretch com Contração Ativa', series: 2, reps: '45 s', intervalo: 45 },
+    ],
+  
+    C: [
+      { nome: 'Turkish Get-Up com Kettlebell', series: 3, reps: '3 por lado', intervalo: 75 },
+      { nome: 'Pallof Press Anti-Rotação na Polia', series: 3, reps: '10–12 por lado', intervalo: 60 },
+      { nome: 'Goblet Squat com Pausa no Fundo', series: 3, reps: '10', intervalo: 60 },
+      { nome: 'Supino Inclinado com Halteres (Ritmo Controlado)', series: 3, reps: '10–12', intervalo: 60 },
+      { nome: 'Puxada Fechada ou Neutra na Polia', series: 3, reps: '10–12', intervalo: 60 },
+      { nome: 'Sequência 90/90 com Extensão de Quadril', series: 2, reps: '6 por lado', intervalo: 45 },
+    ],
+  };
 
     // AQUECIMENTO / MOBILIDADE
     const MOB_BY_TAB = {
