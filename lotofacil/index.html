@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d32">
+  <title>Lotofácil — conferência histórica</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green-950: #103d32;
+      --green-800: #17634e;
+      --green-100: #e8f4ee;
+      --ink: #1d2b26;
+      --muted: #64736c;
+      --line: #dce5df;
+      --surface: #fff;
+      --background: #f4f7f5;
+      --gold: #f4c95d;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+    }
+
+    button { font: inherit; }
+
+    .topbar {
+      padding: 26px max(24px, calc((100% - 1120px) / 2));
+      color: white;
+      background: var(--green-950);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ffffff50;
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .brand p { margin: 3px 0 0; color: #c6d9d1; font-size: 13px; }
+
+    main {
+      width: min(1120px, calc(100% - 36px));
+      margin: 30px auto 60px;
+    }
+
+    .intro { margin-bottom: 20px; }
+    .intro h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em; }
+    .intro p { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(290px, .82fr) minmax(360px, 1.18fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 5px 18px #183e2c08;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 20px 15px;
+    }
+
+    .card-head h3 { margin: 0; font-size: 16px; }
+    .card-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .counter {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--green-800);
+      background: var(--green-100);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .board-wrap { padding: 0 20px 18px; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(38px, 1fr));
+      gap: 9px;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .number {
+      aspect-ratio: 1;
+      border: 1px solid #cbd7d0;
+      border-radius: 10px;
+      color: var(--ink);
+      background: white;
+      font-size: clamp(17px, 2.4vw, 20px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s, transform .15s;
+    }
+
+    .number:hover { border-color: var(--green-800); transform: translateY(-1px); }
+    .number[aria-pressed="true"] { border-color: var(--green-800); color: white; background: var(--green-800); }
+    .number:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #e9b738; outline-offset: 2px; }
+
+    .board-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 350px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      color: var(--green-800);
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .text-button:disabled { color: #a4b0a9; cursor: not-allowed; }
+
+    .check-card { padding-bottom: 20px; }
+    .latest {
+      margin: 0 20px 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: #fafcfb;
+      font-size: 13px;
+    }
+    .latest strong { color: var(--ink); }
+
+    .primary-button {
+      display: block;
+      width: calc(100% - 40px);
+      min-height: 46px;
+      margin: 0 20px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: var(--green-800);
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    .primary-button:hover:not(:disabled) { background: var(--green-950); }
+    .primary-button:disabled { opacity: .48; cursor: not-allowed; }
+
+    .status {
+      min-height: 20px;
+      margin: 13px 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .status.error { color: #a3312c; }
+
+    .progress-track {
+      height: 7px;
+      margin: 8px 20px 0;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e9efeb;
+    }
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #2e9a6f;
+      transition: width .2s;
+    }
+    [hidden] { display: none !important; }
+
+    .notice {
+      margin: 13px 20px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .notice a { color: var(--green-800); }
+
+    .results { margin-top: 20px; overflow: hidden; }
+    .results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 19px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .results-head h3 { margin: 0; font-size: 16px; }
+    .results-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .filter-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .filter-control select {
+      padding: 8px 28px 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+    .stat {
+      padding: 12px 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-align: center;
+      background: white;
+    }
+    .stat strong { display: block; color: var(--green-950); font-size: 21px; }
+    .stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 20px; border-bottom: 1px solid #edf1ee; white-space: nowrap; }
+    th { color: var(--muted); background: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .045em; }
+    td { font-size: 13px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .hit-badge {
+      display: inline-flex;
+      min-width: 34px;
+      height: 27px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      color: var(--green-800);
+      background: var(--green-100);
+      font-weight: 800;
+    }
+    .matched { color: var(--green-800); font-weight: 700; }
+    .empty-state { padding: 28px 20px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .page-button {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: white;
+      cursor: pointer;
+    }
+    .page-button:disabled { opacity: .45; cursor: not-allowed; }
+
+    footer {
+      margin: 18px auto 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 20px 18px; }
+      main { width: min(100% - 24px, 560px); margin-top: 22px; }
+      .layout { grid-template-columns: 1fr; }
+      .board { max-width: 340px; }
+    }
+    @media (max-width: 480px) {
+      .card-head { padding: 17px 15px 13px; }
+      .board-wrap { padding-right: 15px; padding-left: 15px; }
+      .board { gap: 7px; }
+      .latest { margin-right: 15px; margin-left: 15px; }
+      .primary-button { width: calc(100% - 30px); margin-right: 15px; margin-left: 15px; }
+      .status, .notice { margin-right: 15px; margin-left: 15px; }
+      .progress-track { margin-right: 15px; margin-left: 15px; }
+      .stats { gap: 5px; padding: 12px 10px; }
+      .stat { padding: 10px 3px; }
+      .stat strong { font-size: 18px; }
+      .stat span { font-size: 9px; }
+      .results-head { align-items: flex-start; padding: 16px 13px; }
+      .filter-control { align-items: flex-end; flex-direction: column; }
+      th, td { padding: 11px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">LF</div>
+      <div>
+        <h1>Lotofácil</h1>
+        <p>Conferência da sua aposta em todos os concursos</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Monte seu jogo e confira o histórico</h2>
+      <p>Marque pelo menos 15 dezenas — você pode selecionar mais. Vamos comparar com todos os concursos disponíveis na base local.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="board-title">
+        <div class="card-head">
+          <div>
+            <h3 id="board-title">Escolha suas dezenas</h3>
+            <p>Clique para selecionar ou retirar. São necessárias pelo menos 15.</p>
+          </div>
+          <span class="counter" id="selection-count" aria-live="polite">0 selecionadas</span>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="number-board" aria-label="Dezenas da Lotofácil"></div>
+          <div class="board-actions">
+            <span>Mínimo: 15 dezenas</span>
+            <button type="button" class="text-button" id="clear-button" disabled>Limpar jogo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card check-card" aria-labelledby="check-title">
+        <div class="card-head">
+          <div>
+            <h3 id="check-title">Conferir com os concursos</h3>
+            <p>Histórico estático carregado do arquivo JSON do projeto.</p>
+          </div>
+        </div>
+        <div class="latest" id="latest-info" aria-live="polite">Carregando o histórico...</div>
+        <button type="button" class="primary-button" id="check-button" disabled>Conferir meu jogo</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="progress-track" id="progress-track" hidden aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="notice">Os resultados vêm do JSON publicado junto com o site. Atualize-o com o CSV mais recente e publique as alterações no GitHub Pages. Fonte: <a href="https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx" target="_blank" rel="noreferrer">Loterias CAIXA</a>.</p>
+      </section>
+    </div>
+
+    <section class="card results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <div>
+          <h3 id="results-title">Resumo da conferência</h3>
+          <p id="results-summary"></p>
+        </div>
+        <label class="filter-control" for="minimum-hits">
+          Mínimo de acertos
+          <select id="minimum-hits">
+            <option value="0" selected>Todos os concursos</option>
+            <option value="11">11 ou mais</option>
+            <option value="12">12 ou mais</option>
+            <option value="13">13 ou mais</option>
+            <option value="14">14 ou mais</option>
+            <option value="15">15 acertos</option>
+          </select>
+        </label>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Concurso</th>
+              <th>Data</th>
+              <th>Acertos</th>
+              <th>Dezenas coincidentes</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-results" hidden>Nenhum concurso corresponde a esse filtro.</div>
+      <div class="pagination" id="pagination" hidden>
+        <button type="button" class="page-button" id="previous-page">Anterior</button>
+        <span id="page-label"></span>
+        <button type="button" class="page-button" id="next-page">Próxima</button>
+      </div>
+    </section>
+
+    <footer>
+      Resultados apresentados para conferência informativa. Apostas e premiações devem ser confirmadas nos canais oficiais da Caixa.
+    </footer>
+  </main>
+
+  <script>
+    const PAGE_SIZE = 50;
+    const selected = new Set();
+    let latestContest = null;
+    let contestHistory = [];
+    let matchingResults = [];
+    let currentPage = 1;
+    let isChecking = false;
+
+    const board = document.querySelector("#number-board");
+    const countLabel = document.querySelector("#selection-count");
+    const clearButton = document.querySelector("#clear-button");
+    const checkButton = document.querySelector("#check-button");
+    const latestInfo = document.querySelector("#latest-info");
+    const status = document.querySelector("#status");
+    const progressTrack = document.querySelector("#progress-track");
+    const progressBar = document.querySelector("#progress-bar");
+    const resultsSection = document.querySelector("#results");
+    const minimumHits = document.querySelector("#minimum-hits");
+
+    function renderBoard() {
+      board.replaceChildren();
+      for (let number = 1; number <= 25; number += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "number";
+        button.textContent = String(number).padStart(2, "0");
+        button.setAttribute("aria-label", `Dezena ${String(number).padStart(2, "0")}`);
+        button.setAttribute("aria-pressed", String(selected.has(number)));
+        button.disabled = isChecking;
+        button.addEventListener("click", () => toggleNumber(number));
+        board.append(button);
+      }
+      countLabel.textContent = `${selected.size} selecionada${selected.size === 1 ? "" : "s"}`;
+      clearButton.disabled = isChecking || selected.size === 0;
+      checkButton.disabled = isChecking || selected.size < 15 || !latestContest;
+    }
+
+    function toggleNumber(number) {
+      if (selected.has(number)) {
+        selected.delete(number);
+      } else {
+        selected.add(number);
+      }
+      resultsSection.hidden = true;
+      status.className = "status";
+      status.textContent = "";
+      renderBoard();
+    }
+
+    function setStatus(message, isError) {
+      status.className = isError ? "status error" : "status";
+      status.textContent = message;
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        cache: "no-cache"
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data && data.error ? data.error : `Erro HTTP ${response.status}`);
+      }
+      return data;
+    }
+
+    async function loadLatestContest() {
+      latestInfo.textContent = "Carregando a base local de resultados...";
+      setStatus("Lendo o histórico publicado com o site.");
+      try {
+        const database = await fetchJson("./dados/lotofacil.json");
+        if (
+          !database ||
+          !Array.isArray(database.concursos) ||
+          database.totalConcursos !== database.concursos.length ||
+          database.primeiroConcurso !== 1 ||
+          database.ultimoConcurso !== database.totalConcursos
+        ) {
+          throw new Error("O arquivo JSON não contém uma base completa de concursos.");
+        }
+
+        for (let index = 0; index < database.concursos.length; index += 1) {
+          const contest = database.concursos[index];
+          if (
+            contest.numero !== index + 1 ||
+            !Array.isArray(contest.listaDezenas) ||
+            contest.listaDezenas.length !== 15
+          ) {
+            throw new Error(`O concurso ${index + 1} está ausente ou inválido no arquivo JSON.`);
+          }
+        }
+
+        contestHistory = database.concursos;
+        latestContest = contestHistory[contestHistory.length - 1];
+        const label = document.createElement("strong");
+        label.textContent = "Último concurso na base:";
+        latestInfo.replaceChildren(
+          label,
+          ` ${latestContest.numero} · ${latestContest.dataApuracao} · ${database.totalConcursos} resultados`
+        );
+        setStatus(
+          `Base carregada: ${database.totalConcursos.toLocaleString("pt-BR")} concursos` +
+          `${database.atualizadoEm ? ` · atualizada em ${new Date(database.atualizadoEm).toLocaleDateString("pt-BR")}` : ""}.`
+        );
+        renderBoard();
+      } catch (error) {
+        latestInfo.textContent = "Não foi possível carregar a base de concursos.";
+        setStatus(`${error.message} Confira se dados/lotofacil.json foi publicado junto com a página.`, true);
+      }
+    }
+
+    async function checkAllContests() {
+      if (selected.size < 15 || !latestContest) return;
+
+      const game = new Set(selected);
+      const total = latestContest.numero;
+      const counts = Array(16).fill(0);
+      const matches = [];
+
+      isChecking = true;
+      renderBoard();
+      minimumHits.value = "0";
+      resultsSection.hidden = true;
+      progressTrack.hidden = false;
+      progressBar.style.width = "0%";
+      setStatus(`Comparando os ${total.toLocaleString("pt-BR")} concursos carregados do arquivo JSON...`);
+
+      try {
+        const progressStep = Math.max(1, Math.ceil(total / 100));
+        for (let index = 0; index < contestHistory.length; index += 1) {
+          const contest = contestHistory[index];
+          const hits = contest.listaDezenas.filter(value => game.has(Number(value)));
+          counts[hits.length] += 1;
+          matches.push({
+            numero: contest.numero,
+            data: contest.dataApuracao,
+            hits: hits.length,
+            dezenas: hits.map(value => String(value).padStart(2, "0")).sort((a, b) => Number(a) - Number(b))
+          });
+
+          const completed = index + 1;
+          if (completed === total || completed % progressStep === 0) {
+            progressBar.style.width = `${Math.round(completed / total * 100)}%`;
+            setStatus(`Comparando concursos: ${completed.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")}.`);
+            await new Promise(resolve => setTimeout(resolve, 0));
+          }
+        }
+      } catch (error) {
+        isChecking = false;
+        renderBoard();
+        progressTrack.hidden = true;
+        setStatus(`${error.message} A conferência foi interrompida; confira a base JSON publicada.`, true);
+        return;
+      }
+
+      matchingResults = matches.sort((a, b) => b.hits - a.hits || a.numero - b.numero);
+      currentPage = 1;
+      renderSummary(counts, total);
+      isChecking = false;
+      renderBoard();
+      progressTrack.hidden = true;
+      setStatus(`Conferência concluída: todos os ${total.toLocaleString("pt-BR")} concursos foram comparados.`);
+      resultsSection.hidden = false;
+      renderResults();
+    }
+
+    function renderSummary(counts, total) {
+      const labels = Array.from({ length: 16 }, (_, index) => 15 - index);
+      document.querySelector("#stats").replaceChildren(...labels.map(hits => {
+        const card = document.createElement("div");
+        card.className = "stat";
+        const value = document.createElement("strong");
+        value.textContent = counts[hits].toLocaleString("pt-BR");
+        const label = document.createElement("span");
+        label.textContent = hits === 1 ? "1 acerto" : `${hits} acertos`;
+        card.append(value, label);
+        return card;
+      }));
+      document.querySelector("#results-summary").textContent =
+        `Seu jogo com ${selected.size} dezenas foi comparado com ${total.toLocaleString("pt-BR")} concursos, do 1 ao ${total.toLocaleString("pt-BR")}.`;
+    }
+
+    function renderResults() {
+      const minimum = Number(minimumHits.value);
+      const filtered = matchingResults.filter(result => result.hits >= minimum);
+      const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      currentPage = Math.min(currentPage, pageCount);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageResults = filtered.slice(start, start + PAGE_SIZE);
+      const body = document.querySelector("#results-body");
+      body.replaceChildren(...pageResults.map(result => {
+        const row = document.createElement("tr");
+        const contestCell = document.createElement("td");
+        contestCell.textContent = String(result.numero).padStart(4, "0");
+        const dateCell = document.createElement("td");
+        dateCell.textContent = result.data;
+        const hitsCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "hit-badge";
+        badge.textContent = result.hits;
+        hitsCell.append(badge);
+        const numbersCell = document.createElement("td");
+        numbersCell.className = "matched";
+        numbersCell.textContent = result.dezenas.length ? result.dezenas.join(" · ") : "—";
+        row.append(contestCell, dateCell, hitsCell, numbersCell);
+        return row;
+      }));
+
+      document.querySelector("#empty-results").hidden = filtered.length !== 0;
+      const pagination = document.querySelector("#pagination");
+      pagination.hidden = filtered.length <= PAGE_SIZE;
+      const firstResult = filtered.length ? start + 1 : 0;
+      const lastResult = Math.min(start + PAGE_SIZE, filtered.length);
+      document.querySelector("#page-label").textContent =
+        `Página ${currentPage} de ${pageCount} · resultados ${firstResult}–${lastResult} de ${filtered.length.toLocaleString("pt-BR")}`;
+      document.querySelector("#previous-page").disabled = currentPage <= 1;
+      document.querySelector("#next-page").disabled = currentPage >= pageCount;
+    }
+
+    clearButton.addEventListener("click", () => {
+      selected.clear();
+      resultsSection.hidden = true;
+      setStatus("", false);
+      renderBoard();
+    });
+    checkButton.addEventListener("click", checkAllContests);
+    minimumHits.addEventListener("change", () => {
+      currentPage = 1;
+      renderResults();
+    });
+    document.querySelector("#previous-page").addEventListener("click", () => {
+      currentPage -= 1;
+      renderResults();
+    });
+    document.querySelector("#next-page").addEventListener("click", () => {
+      currentPage += 1;
+      renderResults();
+    });
+
+    renderBoard();
+    loadLatestContest();
+  </script>
+</body>
+</html>
